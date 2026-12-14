@@ -47,7 +47,7 @@ public class DeveloperProfileEntity {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
-    private UserEntity developer;
+    private UserEntity developerDetails;
 
     @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "embedding", columnDefinition = "float4[]")

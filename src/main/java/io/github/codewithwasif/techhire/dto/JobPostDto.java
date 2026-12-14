@@ -52,6 +52,6 @@ public final class JobPostDto {
 
     public record ApplicantReviewResponse(
             JobApplyDto.EmployerResponse application,
-            ResumeDto.EmployerResumeResponse resume
+            ResumeDocumentDto.EmployerResumeResponse resume
     ) {}
 }

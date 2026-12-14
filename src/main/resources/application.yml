@@ -1,53 +1,59 @@
-spring:
-  application:
-    name: techhire-core-api
-
-  jwt:
-    secret: ${JWT_SECRET_KEY}
-    issuer: tech-hire-api
-    expiration-seconds: ${JWT_EXPIRY_SEC}
-
-  datasource:
-    url: ${POSTGRESQL_URL}
-    username: ${POSTGRESQL_USERNAME}
-    password: ${POSTGRESQL_PASSWORD}
-    driver-class-name: org.postgresql.Driver
-
-  jpa:
-      database-platform: org.hibernate.dialect.PostgreSQLDialect
-      show-sql: true
-      hibernate:
-        ddl-auto: ${DDL_AUTO:update}
-      properties:
-        hibernate:
-          format_sql: true
-
-
-  ai:
-
-    openai:
-      base-url: https://api.groq.com/openai
-      api-key: ${GROQ_API_KEY}
-      chat:
-        options:
-          model: openai/gpt-oss-120b
-          temperature: 0.3
-
-    google:
-      genai:
-        project-id: ${GEMINI_PROJECT_ID:tech-hire-project}
-        api-key: ${GEMINI_API_KEY}
-        embedding:
-          text:
-            model: ${GEMINI_EMBEDDING_MODEL}
-
-
-
-#  data:
-#    mongodb:
-#      uri: ${MONGODB_URI}
-#      database: ${DATABASE_NAME}
-#      auto-index-creation: true
-
-
-    
+#spring:
+#  application:
+#    name: techhire-core-api
+#
+#  jwt:
+#    secret: ${JWT_SECRET_KEY}
+#    issuer: tech-hire-api
+#    expiration-seconds: ${JWT_EXPIRY_SEC}
+#
+#  datasource:
+#    url: ${POSTGRESQL_URL}
+#    username: ${POSTGRESQL_USERNAME}
+#    password: ${POSTGRESQL_PASSWORD}
+#    driver-class-name: org.postgresql.Driver
+#
+#  jpa:
+#      database-platform: org.hibernate.dialect.PostgreSQLDialect
+#      show-sql: true
+#      hibernate:
+#        ddl-auto: ${DDL_AUTO:create}
+#      properties:
+#        hibernate:
+#          format_sql: true
+#
+#
+#  ai:
+#
+#    vectorstore:
+#      pgvector:
+#        index-type: HNSW
+#        distance-type: COSINE_DISTANCE
+#        initialize-schema: true
+#
+#    openai:
+#      base-url: https://api.groq.com/openai
+#      api-key: ${GROQ_API_KEY}
+#      chat:
+#        options:
+#          model: openai/gpt-oss-120b
+#          temperature: 0.3
+#
+#    google:
+#      genai:
+#        project-id: ${GEMINI_PROJECT_ID:tech-hire-project}
+#        api-key: ${GEMINI_API_KEY}
+#        embedding:
+#          text:
+#            model: ${GEMINI_EMBEDDING_MODEL}
+#
+#
+#
+##  data:
+##    mongodb:
+##      uri: ${MONGODB_URI}
+##      database: ${DATABASE_NAME}
+##      auto-index-creation: true
+#
+#
+#

@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface DeveloperProfileRepo extends JpaRepository<DeveloperProfileEntity, Long> {
 
-    Optional<DeveloperProfileEntity> findByDeveloperId(Long userId);
+    Optional<DeveloperProfileEntity> findByDeveloperDetailsId(Long userId);
 
-    boolean existsByDeveloperId(Long userId);
+    boolean existsByDeveloperDetailsId(Long userId);
 }

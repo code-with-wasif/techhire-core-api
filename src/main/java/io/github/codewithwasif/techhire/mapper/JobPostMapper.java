@@ -2,10 +2,10 @@ package io.github.codewithwasif.techhire.mapper;
 
 import io.github.codewithwasif.techhire.dto.JobApplyDto;
 import io.github.codewithwasif.techhire.dto.JobPostDto;
-import io.github.codewithwasif.techhire.dto.ResumeDto;
+import io.github.codewithwasif.techhire.dto.ResumeDocumentDto;
 import io.github.codewithwasif.techhire.entity.JobApplyEntity;
 import io.github.codewithwasif.techhire.entity.JobPostEntity;
-import io.github.codewithwasif.techhire.entity.ResumeEntity;
+import io.github.codewithwasif.techhire.entity.ResumeDocumentEntity;
 import io.github.codewithwasif.techhire.entity.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -104,35 +104,35 @@ public class JobPostMapper {
 
 
 
-    public List<JobPostDto.ApplicantReviewResponse> toApplicantReviewResponse(List<JobApplyEntity> applicants, Map<Long, ResumeEntity> resumes) {
-        if (applicants == null || applicants.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        List<JobPostDto.ApplicantReviewResponse> applicantReviewResponses = new ArrayList<>();
-
-        for (JobApplyEntity applyDto : applicants) {
-            if (applyDto == null) continue;
-
-            ResumeEntity resumeEntity = resumes != null ? resumes.get(applyDto.getResumeId()) : null;
-
-            ResumeDto.EmployerResumeResponse resumeDto = resumeEntity != null ? ResumeDto.EmployerResumeResponse.builder()
-                    .fullName(resumeEntity.getFullName())
-                    .professionalTitle(resumeEntity.getProfessionalTitle())
-                    .skills(resumeEntity.getSkills())
-                    .portfolioUrl(resumeEntity.getPortfolioUrl())
-                    .bio(resumeEntity.getBio())
-                    .build() : null;
-
-            JobApplyDto.EmployerResponse applicantsDto = JobApplyDto.EmployerResponse.builder()
-                    .coverLetterMessage(applyDto.getCoverLetterMessage())
-                    .build();
-
-            JobPostDto.ApplicantReviewResponse response = new JobPostDto.ApplicantReviewResponse(applicantsDto, resumeDto);
-            applicantReviewResponses.add(response);
-        }
-        return applicantReviewResponses;
-    }
+//    public List<JobPostDto.ApplicantReviewResponse> toApplicantReviewResponse(List<JobApplyEntity> applicants, Map<Long, ResumeDocumentEntity> resumes) {
+//        if (applicants == null || applicants.isEmpty()) {
+//            return Collections.emptyList();
+//        }
+//
+//        List<JobPostDto.ApplicantReviewResponse> applicantReviewResponses = new ArrayList<>();
+//
+//        for (JobApplyEntity applyDto : applicants) {
+//            if (applyDto == null) continue;
+//
+//            ResumeDocumentEntity resumeDocumentEntity = resumes != null ? resumes.get(applyDto.getResumeId()) : null;
+//
+//            ResumeDocumentDto.EmployerResumeResponse resumeDto = resumeDocumentEntity != null ? ResumeDocumentDto.EmployerResumeResponse.builder()
+//                    .fullName(resumeDocumentEntity.getFullName())
+//                    .professionalTitle(resumeDocumentEntity.getProfessionalTitle())
+//                    .skills(resumeDocumentEntity.getSkills())
+//                    .portfolioUrl(resumeDocumentEntity.getPortfolioUrl())
+//                    .bio(resumeDocumentEntity.getBio())
+//                    .build() : null;
+//
+//            JobApplyDto.EmployerResponse applicantsDto = JobApplyDto.EmployerResponse.builder()
+//                    .coverLetterMessage(applyDto.getCoverLetterMessage())
+//                    .build();
+//
+//            JobPostDto.ApplicantReviewResponse response = new JobPostDto.ApplicantReviewResponse(applicantsDto, resumeDto);
+//            applicantReviewResponses.add(response);
+//        }
+//        return applicantReviewResponses;
+//    }
 
     public List<JobPostDto.ShowAllPostsResponse> toShowAllPostsResponse(List<JobPostEntity> employerEntities) {
         if (employerEntities == null || employerEntities.isEmpty()) {

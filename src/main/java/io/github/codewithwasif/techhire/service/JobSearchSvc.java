@@ -42,7 +42,7 @@ public class JobSearchSvc {
 
         UserEntity currentUser = securityUtils.getCurrentUser();
 
-        DeveloperProfileEntity developerProfile = developerProfileRepo.findByDeveloperId(currentUser.getId())
+        DeveloperProfileEntity developerProfile = developerProfileRepo.findByDeveloperDetailsId(currentUser.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Developer profile not found. Please create your profile first."));
 
         if (developerProfile.getEmbedding() == null || developerProfile.getEmbedding().length == 0) {

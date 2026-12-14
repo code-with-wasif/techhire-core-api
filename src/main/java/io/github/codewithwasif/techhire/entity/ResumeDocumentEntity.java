@@ -16,17 +16,16 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 @Table(name = "resumes")
-public class ResumeEntity {
+public class ResumeDocumentEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String fullName;
-    private String professionalTitle;
-    private String skills;
-    private String portfolioUrl;
-    @Column(columnDefinition = "TEXT")
-    private String bio;
+    private String filePath;
+
+    private String originalFileName;
+
+    private boolean isSearchable;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -35,7 +34,7 @@ public class ResumeEntity {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "candidate_id", nullable = false)
     private UserEntity candidateDetails;
 }

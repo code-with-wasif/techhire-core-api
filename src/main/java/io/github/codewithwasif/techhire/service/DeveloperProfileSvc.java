@@ -29,7 +29,7 @@ public class DeveloperProfileSvc {
     ) {
         UserEntity developer = securityUtils.getCurrentUser();
 
-        if (developerProfileRepo.existsByDeveloperId(developer.getId())) {
+        if (developerProfileRepo.existsByDeveloperDetailsId(developer.getId())) {
             throw new DuplicateResourceException("A developer profile already exists for this account.");
         }
 

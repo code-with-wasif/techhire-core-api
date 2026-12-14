@@ -37,8 +37,11 @@ public class UserEntity {
     @ElementCollection(fetch = FetchType.EAGER)
     private List<String> roles = new ArrayList<>();
 
-    @OneToMany(mappedBy = "candidateDetails", cascade = CascadeType.REMOVE)
-    private List<ResumeEntity> resumes = new ArrayList<>();
+    @OneToOne(mappedBy = "candidateDetails", cascade = CascadeType.REMOVE)
+    private ResumeDocumentEntity resumes;
+
+    @OneToOne(mappedBy = "developerDetails", cascade = CascadeType.REMOVE)
+    private DeveloperProfileEntity developer_profile;
 
     @OneToMany(mappedBy = "employerDetails", cascade = CascadeType.REMOVE)
     private List<JobPostEntity> posts = new ArrayList<>();

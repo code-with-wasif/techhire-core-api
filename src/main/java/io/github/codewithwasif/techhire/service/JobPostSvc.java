@@ -4,10 +4,10 @@ import io.github.codewithwasif.techhire.ai.service.JobEmbeddingSvc;
 import io.github.codewithwasif.techhire.dto.JobPostDto;
 import io.github.codewithwasif.techhire.entity.JobApplyEntity;
 import io.github.codewithwasif.techhire.entity.JobPostEntity;
-import io.github.codewithwasif.techhire.entity.ResumeEntity;
+import io.github.codewithwasif.techhire.entity.ResumeDocumentEntity;
 import io.github.codewithwasif.techhire.entity.UserEntity;
 import io.github.codewithwasif.techhire.mapper.JobPostMapper;
-import io.github.codewithwasif.techhire.repository.ResumeRepo;
+import io.github.codewithwasif.techhire.repository.ResumeDocumentRepo;
 import org.springframework.security.access.AccessDeniedException;
 import io.github.codewithwasif.techhire.exception.BadRequestException;
 import io.github.codewithwasif.techhire.exception.ResourceNotFoundException;
@@ -27,7 +27,7 @@ public class JobPostSvc {
     private final JobPostRepo jobPostRepo;
     private final SecurityUtils securityUtils;
     private final JobPostMapper jobPostMapper;
-    private final ResumeRepo resumeRepo;
+    private final ResumeDocumentRepo resumeDocumentRepo;
     private final JobEmbeddingSvc jobEmbeddingSvc;
 
     @Transactional
@@ -84,26 +84,26 @@ public class JobPostSvc {
         jobPostRepo.delete(jobToDelete);
     }
 
-    public List<JobPostDto.ApplicantReviewResponse> getApplicantsById(Long id){
-        JobPostEntity jobOfApplicants = fetchJobPostById(id);
-        UserEntity employer = securityUtils.getCurrentUser();
-        validateOwnership(jobOfApplicants, employer);
-
-        List<JobApplyEntity> applicants = jobOfApplicants.getApplications();
-
-        List<Long> resumeId = new ArrayList<>();
-        for(JobApplyEntity key : applicants){
-            resumeId.add(key.getResumeId());
-        }
-
-        List<ResumeEntity> resumes = resumeRepo.findAllById(resumeId);
-        Map<Long, ResumeEntity> resumeMap = new HashMap<>();
-        for(ResumeEntity resume : resumes){
-            resumeMap.put(resume.getId(), resume);
-        }
-
-        return jobPostMapper.toApplicantReviewResponse(applicants, resumeMap);
-    }
+//    public List<JobPostDto.ApplicantReviewResponse> getApplicantsById(Long id){
+//        JobPostEntity jobOfApplicants = fetchJobPostById(id);
+//        UserEntity employer = securityUtils.getCurrentUser();
+//        validateOwnership(jobOfApplicants, employer);
+//
+//        List<JobApplyEntity> applicants = jobOfApplicants.getApplications();
+//
+//        List<Long> resumeId = new ArrayList<>();
+//        for(JobApplyEntity key : applicants){
+//            resumeId.add(key.getResumeId());
+//        }
+//
+//        List<ResumeDocumentEntity> resumes = resumeDocumentRepo.findAllById(resumeId);
+//        Map<Long, ResumeDocumentEntity> resumeMap = new HashMap<>();
+//        for(ResumeDocumentEntity resume : resumes){
+//            resumeMap.put(resume.getId(), resume);
+//        }
+//
+//        return jobPostMapper.toApplicantReviewResponse(applicants, resumeMap);
+//    }
 
 
     private JobPostEntity fetchJobPostById(Long id) {

@@ -27,7 +27,7 @@ public class DeveloperProfileMapper {
                 .yearsOfExperience(request.yearsOfExperience())
                 .summary(request.summary())
                 .location(request.location())
-                .developer(developer)
+                .developerDetails(developer)
                 .embedding(embedding)
                 .build();
     }

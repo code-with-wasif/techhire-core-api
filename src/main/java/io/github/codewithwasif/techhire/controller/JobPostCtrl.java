@@ -64,14 +64,14 @@ public class JobPostCtrl {
         return ResponseEntity.noContent().build();
     }
 
-    @Operation(
-            summary = "Get all applicants for a job",
-            description = "Lists all applicants who applied for a specific job post by its ID.")
-    @GetMapping("/get-all-applicants/{id}")
-    public ResponseEntity<List<JobPostDto.ApplicantReviewResponse>> getApplicantsById(@PathVariable Long id){
-        List<JobPostDto.ApplicantReviewResponse> responses = jobPostSvc.getApplicantsById(id);
-       return ResponseEntity.ok(responses);
-    }
+//    @Operation(
+//            summary = "Get all applicants for a job",
+//            description = "Lists all applicants who applied for a specific job post by its ID.")
+//    @GetMapping("/get-all-applicants/{id}")
+//    public ResponseEntity<List<JobPostDto.ApplicantReviewResponse>> getApplicantsById(@PathVariable Long id){
+//        List<JobPostDto.ApplicantReviewResponse> responses = jobPostSvc.getApplicantsById(id);
+//       return ResponseEntity.ok(responses);
+//    }
 
     @PostMapping(value = "enhance-description", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public ResponseEntity<Flux<String>> jobDescriptionEnhancer(@Valid @RequestBody EnhanceJobDescriptionRequest descriptionRequest){
